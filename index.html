@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nadeem M. Siddiqi | Linux / Unix Engineer & SRE</title>
+  <meta name="description" content="Single-page portfolio website for Nadeem M. Siddiqi, Linux/Unix Engineer, System Administrator and SRE." />
+
+  <style>
+    :root {
+      --bg: #071018;
+      --bg2: #101a28;
+      --glass: rgba(255,255,255,0.10);
+      --glass-strong: rgba(255,255,255,0.16);
+      --border: rgba(255,255,255,0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --cyan: #67e8f9;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+      --green: #86efac;
+      --gold: #facc15;
+      --shadow: 0 28px 90px rgba(0,0,0,0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(103,232,249,0.23), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(167,139,250,0.22), transparent 31%),
+        radial-gradient(circle at 50% 88%, rgba(96,165,250,0.15), transparent 31%),
+        linear-gradient(135deg, #071018 0%, #0f172a 56%, #0b2030 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      pointer-events: none;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(22px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: -1;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+
+    .blob.one {
+      width: 330px;
+      height: 330px;
+      left: -80px;
+      top: 150px;
+      background: rgba(103,232,249,0.16);
+    }
+
+    .blob.two {
+      width: 460px;
+      height: 460px;
+      right: -150px;
+      top: 370px;
+      background: rgba(167,139,250,0.12);
+      animation-delay: 1.6s;
+    }
+
+    .blob.three {
+      width: 300px;
+      height: 300px;
+      left: 44%;
+      bottom: -110px;
+      background: rgba(96,165,250,0.12);
+      animation-delay: 2.4s;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) translateX(0) scale(1); }
+      to { transform: translateY(-34px) translateX(22px) scale(1.06); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass:hover {
+      transform: translateY(-8px);
+      background: var(--glass-strong);
+      border-color: rgba(103,232,249,0.48);
+      box-shadow: 0 32px 90px rgba(103,232,249,0.12);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7,16,24,0.68);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(103,232,249,0.24), rgba(167,139,250,0.20));
+      border: 1px solid rgba(255,255,255,0.16);
+      font-weight: 950;
+      letter-spacing: -1px;
+      color: #ecfeff;
+    }
+
+    .brand h3 {
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      color: var(--soft);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    nav a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: calc(100vh - 78px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 54px;
+      padding: 76px 0 88px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #cffafe;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      margin: 24px 0 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #67e8f9, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+      max-width: 710px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 850;
+      transition: 0.28s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #67e8f9;
+      color: #06202c;
+      box-shadow: 0 18px 50px rgba(103,232,249,0.18);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.18);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 55px rgba(103,232,249,0.16);
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 28px;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, rgba(103,232,249,0.32), rgba(96,165,250,0.18), rgba(167,139,250,0.25));
+      filter: blur(14px);
+      z-index: -1;
+      opacity: 0.85;
+      animation: pulse 4.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: rotate(-1deg) scale(0.98); opacity: 0.56; }
+      to { transform: rotate(1.5deg) scale(1.02); opacity: 0.95; }
+    }
+
+    .terminal {
+      padding: 26px;
+      border-radius: 24px;
+      background: rgba(2,6,23,0.48);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #fb7185; }
+    .yellow { background: #facc15; }
+    .green { background: #4ade80; }
+
+    pre {
+      color: #dbeafe;
+      line-height: 1.82;
+      white-space: pre-wrap;
+      font-size: 15px;
+    }
+
+    .stats {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 19px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.10);
+      transition: 0.28s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-6px);
+      background: rgba(103,232,249,0.12);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      color: var(--soft);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .label {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 13px;
+      font-weight: 950;
+      margin-bottom: 13px;
+    }
+
+    .title {
+      font-size: clamp(32px, 4.4vw, 48px);
+      letter-spacing: -1.6px;
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 530px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .focus-item {
+      padding: 14px 16px;
+      border-radius: 17px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #e2e8f0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 23px;
+    }
+
+    .card {
+      padding: 30px;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 21px;
+      display: grid;
+      place-items: center;
+      background: rgba(103,232,249,0.13);
+      border: 1px solid rgba(103,232,249,0.16);
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .tag {
+      padding: 13px 17px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.13);
+      color: #e2e8f0;
+      font-weight: 760;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-6px) scale(1.045);
+      border-color: rgba(103,232,249,0.58);
+      color: #cffafe;
+      background: rgba(103,232,249,0.12);
+      box-shadow: 0 18px 44px rgba(103,232,249,0.10);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 22px;
+      padding: 27px;
+    }
+
+    .time {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .timeline-item h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h4 {
+      color: #bfdbfe;
+      font-size: 15px;
+      margin-bottom: 13px;
+      font-weight: 850;
+    }
+
+    .timeline-item ul {
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "↗";
+      position: absolute;
+      right: 24px;
+      top: 22px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.10);
+      color: var(--cyan);
+      transition: 0.3s ease;
+    }
+
+    .project-card:hover::after {
+      transform: translate(4px,-4px);
+      background: rgba(103,232,249,0.16);
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(103,232,249,0.13);
+      color: #a5f3fc;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .contact {
+      padding: 58px 35px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)),
+        radial-gradient(circle at 50% 0%, rgba(103,232,249,0.15), transparent 38%);
+    }
+
+    .contact p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 18px auto 0;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 32px;
+    }
+
+    footer {
+      padding: 28px;
+      text-align: center;
+      color: var(--soft);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 950px) {
+      nav ul { display: none; }
+      .hero, .about { grid-template-columns: 1fr; }
+      .cards-3 { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .hero { padding-top: 54px; }
+    }
+
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr; }
+      .actions, .contact-links { flex-direction: column; }
+      .btn { width: 100%; }
+      .about, .card, .timeline-item, .contact { padding: 24px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .brand p { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Nadeem Siddiqi home">
+        <div class="logo">NS</div>
+        <div>
+          <h3>Nadeem M. Siddiqi</h3>
+          <p>Linux • Unix • SRE • Cloud</p>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="reveal">
+        <span class="pill">✦ Linux / Unix Engineer based in Houston, TX</span>
+        <h1>Keeping enterprise systems <span class="gradient">reliable, secure & production-ready</span>.</h1>
+        <p class="hero-lead">
+          Linux/Unix Engineer with 8+ years of hands-on experience across system administration,
+          SRE, application production support, patching, VMware, AWS, Ansible, Bash scripting,
+          Docker, Kubernetes, Jenkins, and enterprise change management.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#experience">View Experience →</a>
+          <a class="btn btn-outline" href="mailto:nmsdavis1@gmail.com">Email Nadeem</a>
+        </div>
+      </div>
+
+      <aside class="profile-card glass reveal" aria-label="Profile summary terminal">
+        <div class="terminal">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+<pre>$ whoami
+nadeem-siddiqi
+
+$ role
+Linux / Unix Engineer
+System Admin / SRE
+
+$ focus
+RHEL • AWS • VMware • Ansible
+Splunk • Docker • Jenkins • CI/CD
+
+$ mission
+Stabilize. Automate. Document.
+Support production with confidence.</pre>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>8+</strong><span>Years Experience</span></div>
+          <div class="stat"><strong>SRE</strong><span>Production Reliability</span></div>
+          <div class="stat"><strong>AWS</strong><span>Cloud & Automation</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section container reveal">
+      <div class="about glass">
+        <div>
+          <p class="label">About</p>
+          <h2 class="title">A senior Linux engineer with production-first discipline.</h2>
+        </div>
+        <div>
+          <p>
+            Nadeem brings enterprise experience supporting physical, virtual, and cloud environments.
+            His background includes SRE support for NFaaS teams, application and production support,
+            server patching, performance testing environments, vulnerability remediation, middleware,
+            VMware, AWS infrastructure, Ansible Tower, Jenkins, Docker, and ITIL-based change processes.
+          </p>
+
+          <div class="focus-list">
+            <div class="focus-item">✓ Application & Production Support across DEV, SIT, PT and PROD</div>
+            <div class="focus-item">✓ Root Cause Analysis, runbooks, SOPs, incident reporting and Confluence documentation</div>
+            <div class="focus-item">✓ AWS, VMware, RHEL, Ansible, Splunk, Docker, Kubernetes and CI/CD exposure</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise" class="section container reveal">
+      <div class="section-head">
+        <div>
+          <p class="label">Expertise</p>
+          <h2 class="title">What he brings to enterprise teams.</h2>
+        </div>
+        <p>Focused on reliable infrastructure, automation, production readiness, and strong operational handoffs.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="card glass project-card">
+          <span class="kicker">Operations</span>
+          <div class="icon">🖥️</div>
+          <h3>Linux / Unix Administration</h3>
+          <p>RHEL, Ubuntu, CentOS and Rocky Linux administration, user management, LVM, NFS, DNS, SSH, patching, monitoring, and server troubleshooting.</p>
+        </article>
+
+        <article class="card glass project-card">
+          <span class="kicker">Reliability</span>
+          <div class="icon">📈</div>
+          <h3>SRE & Production Support</h3>
+          <p>Incident response, RCA, Splunk and Dynatrace monitoring, production validation, system health checks, runbooks, and on-call support.</p>
+        </article>
+
+        <article class="card glass project-card">
+          <span class="kicker">Automation</span>
+          <div class="icon">⚙️</div>
+          <h3>DevOps & Automation</h3>
+          <p>Ansible Tower, Bash scripting, Jenkins, Git/GitLab, Docker, Kubernetes, Terraform, AWS infrastructure, deployment workflows, and CI/CD support.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section container reveal">
+      <div class="section-head">
+        <div>
+          <p class="label">Experience</p>
+          <h2 class="title">Professional work history.</h2>
+        </div>
+        <p>Enterprise Linux, banking, infrastructure, cloud, production support, and SRE experience.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item glass">
+          <div class="time">Jul 2024 – Present<br>Remote</div>
+          <div>
+            <h3>System Admin / SRE</h3>
+            <h4>Arista</h4>
+            <ul>
+              <li>Supports NFaaS teams with sysadmin and Site Reliability activities.</li>
+              <li>Supports CVA/CVP upgrades, NCDs, ENG-SCRIPTS, CRQ approvals, implementation support, and DEV environment availability.</li>
+              <li>Works across monitoring, upgrades, triage, documentation, runbooks, release support, and change management.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item glass">
+          <div class="time">Jun 2022 – Jul 2024<br>Dallas / Plano, TX</div>
+          <div>
+            <h3>Linux/Unix System Admin - Application & Production Support V</h3>
+            <h4>Bank of America</h4>
+            <ul>
+              <li>Supported performance test teams, LLE environments, triage, defect management, artifact deployments, and middleware operations.</li>
+              <li>Used WebSphere, BladeLogic, Splunk, Dynatrace, Jira, Ansible Tower and Linux/Unix hosts for production and non-production support.</li>
+              <li>Created SOPs, supported release readiness, worked with DevOps teams, and helped reduce deployment SLA from 4.5 hours to 1.5 hours.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item glass">
+          <div class="time">Dec 2020 – May 2022<br>Austin, TX</div>
+          <div>
+            <h3>Linux/Unix Engineer</h3>
+            <h4>Hewlett Packard</h4>
+            <ul>
+              <li>Performed RHEL 6/7/8 patching, server builds, hardening, VMware, AWS infrastructure, Terraform, Jenkins and Ansible automation.</li>
+              <li>Worked with CI/CD pipelines, Docker containers, Kubernetes, Git/GitHub/GitLab, Tomcat, Maven, JFrog Artifactory and change management.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item glass">
+          <div class="time">Feb 2017 – Oct 2020<br>Las Vegas, NV</div>
+          <div>
+            <h3>Linux/Unix Administrator</h3>
+            <h4>Credit One Bank</h4>
+            <ul>
+              <li>Handled user management, RAID, NFS, cron jobs, server logs, backups, capacity planning, Yum/RPM packages, LDAP, Splunk and GRUB recovery.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item glass">
+          <div class="time">Jan 2015 – Dec 2016<br>Houston, TX</div>
+          <div>
+            <h3>Jr. Linux/Unix Administrator</h3>
+            <h4>FMC Technologies</h4>
+            <ul>
+              <li>Created and managed VMware vSphere environments, ESXi, DRS, HA, vMotion, server provisioning, monitoring, hardening, AWS infrastructure and troubleshooting.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section container reveal">
+      <div class="section-head">
+        <div>
+          <p class="label">Skills</p>
+          <h2 class="title">Technical toolbox.</h2>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Linux / Unix</span>
+        <span class="tag">RHEL</span>
+        <span class="tag">Ubuntu</span>
+        <span class="tag">CentOS</span>
+        <span class="tag">Rocky Linux 9</span>
+        <span class="tag">AWS</span>
+        <span class="tag">EC2</span>
+        <span class="tag">S3</span>
+        <span class="tag">IAM</span>
+        <span class="tag">VPC</span>
+        <span class="tag">Route 53</span>
+        <span class="tag">CloudWatch</span>
+        <span class="tag">VMware vSphere</span>
+        <span class="tag">ESXi</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Ansible Tower</span>
+        <span class="tag">Bash</span>
+        <span class="tag">YAML</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">GitLab</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Podman</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Splunk</span>
+        <span class="tag">Dynatrace</span>
+        <span class="tag">ServiceNow</span>
+        <span class="tag">WebSphere</span>
+        <span class="tag">BladeLogic</span>
+        <span class="tag">Jira</span>
+        <span class="tag">TCP/IP</span>
+        <span class="tag">DNS</span>
+        <span class="tag">NFS</span>
+        <span class="tag">LDAP</span>
+        <span class="tag">SSH</span>
+        <span class="tag">SSL</span>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <div class="section-head">
+        <div>
+          <p class="label">Certifications & Education</p>
+          <h2 class="title">Credentials and training.</h2>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <article class="card glass">
+          <div class="icon">🎓</div>
+          <h3>Bachelor of Science</h3>
+          <p>University of Central Florida, Orlando, FL.</p>
+        </article>
+
+        <article class="card glass">
+          <div class="icon">🤖</div>
+          <h3>Machine Learning & Artificial Intelligence</h3>
+          <p>University of Texas at Austin training covering Python, EDA, supervised and unsupervised learning, decision trees, ANN, CNN, NLP, Random Forests, Gradient Boosting, and model deployment.</p>
+        </article>
+
+        <article class="card glass">
+          <div class="icon">🧪</div>
+          <h3>RHCSA / Red Hat Training</h3>
+          <p>RHCSA exam training noted for July 17, 2025, plus Red Hat System Engineering and Ansible automation training.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container reveal">
+      <div class="contact glass">
+        <p class="label">Contact</p>
+        <h2 class="title">Let’s connect about Linux, SRE, cloud, automation, or production support.</h2>
+        <p>
+          Available for Linux/Unix System Administration, SRE, production support, cloud infrastructure,
+          automation, DevOps and enterprise infrastructure opportunities.
+        </p>
+
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:nmsdavis1@gmail.com">nmsdavis1@gmail.com</a>
+          <a class="btn btn-outline" href="tel:8329747603">(832) 974-7603</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Houston%2C%20TX" target="_blank" rel="noreferrer">Houston, TX</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Nadeem M. Siddiqi. Portfolio designed with HTML, CSS, and JavaScript.
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      for (const item of reveals) {
+        const top = item.getBoundingClientRect().top;
+        const trigger = window.innerHeight - 110;
+        if (top < trigger) item.classList.add("show");
+      }
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+
+    document.querySelectorAll(".glass").forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(103,232,249,0.16), rgba(255,255,255,0.10) 38%)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.background = "";
+      });
+    });
+  </script>
+</body>
+</html>
